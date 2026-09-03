@@ -34,11 +34,21 @@
 - `mib/rvr_fm_template.mib`
 - `mib/rvr_tex1002_fm_template.mib`
 
+### Шаблон OKB Alfa
+
+В репозиторий также добавлен отдельный шаблон для FM-передатчика ОКБ Альфа:
+
+- `alfa-okb/alfa-okb-zabbix.xml`
+- `alfa-okb/mib/alfa-okb-500-zabbix.mib`
+
+Шаблон предназначен для передатчика РЦ-XXX №XXXXXX.
+
 ### Примечания
 
 - Шаблоны используют SNMPv1.
 - Шаблоны подготовлены для Zabbix 7.x и проверены на импорте в Zabbix 7.2.
 - MIB-файлы добавлены как сопроводительная документация для OID и дальнейшей доработки.
+- Для ОКБ Альфа MIB-файл также включён в репозиторий для справки и сопоставления OID.
 
 ## English
 
@@ -74,11 +84,21 @@ The `mib/` directory contains FM transmitter MIB files for reference, OID lookup
 - `mib/rvr_fm_template.mib`
 - `mib/rvr_tex1002_fm_template.mib`
 
+### OKB Alfa template
+
+The repository also includes a separate template for the OKB Alfa FM transmitter:
+
+- `alfa-okb/alfa-okb-zabbix.xml`
+- `alfa-okb/mib/alfa-okb-500-zabbix.mib`
+
+This template is intended for the RC-XXX transmitter, serial No. XXXXXX.
+
 ### Notes
 
 - Templates use SNMPv1.
 - The templates were prepared for Zabbix 7.x and tested during import in Zabbix 7.2.
 - The MIB files are included as supporting documentation for OID mapping and custom item development.
+- The OKB Alfa MIB file is also included for OID reference and future template work.
 
 ## Repository
 
