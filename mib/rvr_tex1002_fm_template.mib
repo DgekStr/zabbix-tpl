@@ -1,0 +1,296 @@
+
+-- *------------------------------------------------------------------------
+-- *
+-- *		RVR elettronica	
+-- *		via del fonditore 2/2C
+-- *		40138 Bologna - Italy
+-- *		tel +39 051 6010506
+-- *		fax +39 051 6011104
+-- *		info@rvr.it
+-- *
+-- *		(c) 2000-2008 RVR elettronica
+-- *		this MIB file is property of RVR elettronica, no copying nor distribution
+-- *		under any form is permitted without explicit written permission of the 
+-- *		manufacturer.
+-- *
+-- *		Main definitions and company information MIB
+-- *
+-- *-------------------------------------------------------------------------
+
+RVR-MAIN-MIB DEFINITIONS ::= BEGIN
+
+IMPORTS
+	enterprises
+		FROM RFC1155-SMI
+	OBJECT-TYPE
+		FROM RFC-1212;
+
+rvr-elettronica      OBJECT IDENTIFIER ::= { enterprises 13963 }
+interface-info       OBJECT IDENTIFIER ::= { rvr-elettronica 1 }
+interface-trapconfig OBJECT IDENTIFIER ::= { interface-info 6 }
+trap-dest-1          OBJECT IDENTIFIER ::= { interface-trapconfig 1 }
+trap-dest-2          OBJECT IDENTIFIER ::= { interface-trapconfig 2 }
+trap-Counter         OBJECT IDENTIFIER ::= { interface-trapconfig 100 }
+trap-Community       OBJECT IDENTIFIER ::= { interface-trapconfig 101 }
+information          OBJECT IDENTIFIER ::= { rvr-elettronica 3 }
+company-info         OBJECT IDENTIFIER ::= { information 1 }
+equipment            OBJECT IDENTIFIER ::= { rvr-elettronica 4 }
+fm		     OBJECT IDENTIFIER ::= { equipment 100 }
+tlk		     OBJECT IDENTIFIER ::= { equipment 150 }
+tv		     OBJECT IDENTIFIER ::= { equipment 200 }
+
+ip-address  OBJECT-TYPE
+	SYNTAX     OCTET STRING
+	ACCESS     read-write
+	STATUS     mandatory
+	DESCRIPTION 
+		"IP address of the transmitter
+		this should be in the form of xxx.xxx.xxx.xxx/xx
+		the default value is 192.168.0.244/24
+		this value must be set with knowledge"
+	::= { interface-info 1 }
+
+netmask  OBJECT-TYPE
+	SYNTAX     OCTET STRING
+	ACCESS     read-only
+	STATUS     mandatory
+	DESCRIPTION 
+		"IP netmask of the transmitter
+		the netmask is in a xxx.xxx.xxx.xxx format
+		we sugget it to be 255.255.255.0 unless
+		an expert is setting this "
+	::= { interface-info 2 }
+
+ip-gateway  OBJECT-TYPE
+	SYNTAX     OCTET STRING
+	ACCESS     read-write
+	STATUS     mandatory
+	DESCRIPTION 
+		"This is the gateway for extarnal network accessing
+		it is important if you must connect to internet, in this 
+		case usually it is set to the router IP-address.
+		If you are unsure on this setting, please ask your
+		network administrator or the manufacturer of this product"
+	::= { interface-info 3 }
+
+mac-address  OBJECT-TYPE
+	SYNTAX     OCTET STRING
+	ACCESS     read-only
+	STATUS     mandatory
+	DESCRIPTION 
+		"Network address of the Transmitter (equivalent to the MAC address) 
+		this can only be read"
+	::= { interface-info 4 }
+
+apply-changes  OBJECT-TYPE
+	SYNTAX     INTEGER {
+		apply-changes (1)
+	}
+	ACCESS     read-write
+	STATUS     mandatory
+	DESCRIPTION 
+		"BEWARE:
+		a 1 written to this OID will apply the changes 
+		made to the network configuration block. Until 
+		this operation, all modified data is temporary and 
+		not functional."
+	::= { interface-info 5 }
+
+trap-dest-1-ip  OBJECT-TYPE
+	SYNTAX     OCTET STRING
+	ACCESS     read-write
+	STATUS     mandatory
+	DESCRIPTION 
+		"Destination address 1 for trap sending"
+	::= { trap-dest-1 1 }
+
+trap-dest-1-port  OBJECT-TYPE
+	SYNTAX     INTEGER
+	ACCESS     read-only
+	STATUS     mandatory
+	DESCRIPTION 
+		"The port for trap destination 1"
+	::= { trap-dest-1 2 }
+
+trap-dest-2-ip  OBJECT-TYPE
+	SYNTAX     OCTET STRING
+	ACCESS     read-write
+	STATUS     mandatory
+	DESCRIPTION 
+		"Destination address 2 for trap sending"
+	::= { trap-dest-2 1 }
+
+trap-dest-2-port  OBJECT-TYPE
+	SYNTAX     INTEGER
+	ACCESS     read-only
+	STATUS     mandatory
+	DESCRIPTION 
+		"The port for trap destination 2"
+	::= { trap-dest-2 2 }
+
+trap-Send-Count  OBJECT-TYPE
+	SYNTAX     INTEGER
+	ACCESS     read-only
+	STATUS     mandatory
+	DESCRIPTION 
+		"The number of trap sended from start-up"
+	::= { trap-Counter 1 }
+
+trap-Read-Community-name  OBJECT-TYPE
+	SYNTAX     INTEGER
+	ACCESS     read-write
+	STATUS     mandatory
+	DESCRIPTION 
+		"Read and set the read community name"
+	::= { trap-Community 1 }
+
+trap-Write-Community-name  OBJECT-TYPE
+	SYNTAX     INTEGER
+	ACCESS     read-write
+	STATUS     mandatory
+	DESCRIPTION 
+		"Read and set the write community name"
+	::= { trap-Community 2 }
+
+trap-Community-name  OBJECT-TYPE
+	SYNTAX     INTEGER
+	ACCESS     read-write
+	STATUS     mandatory
+	DESCRIPTION 
+		"Read and set the trap community name"
+	::= { trap-Community 3 }
+
+interface-system-reset  OBJECT-TYPE
+	SYNTAX     INTEGER {
+		business-as-usual (1),
+		reset-system (2)
+	}
+	ACCESS     read-write
+	STATUS     mandatory
+	DESCRIPTION 
+		""
+	::= { interface-info 7 }
+
+dns1-ip-address  OBJECT-TYPE
+	SYNTAX     OCTET STRING
+	ACCESS     read-write
+	STATUS     mandatory
+	DESCRIPTION 
+		"IP address of the dns1
+		this should be in the form of xxx.xxx.xxx.xxx
+		the default value is 192.168.0.250
+		this value must be set with knowledge"
+	::= { interface-info 8 }
+
+dns2-ip-address  OBJECT-TYPE
+	SYNTAX     OCTET STRING
+	ACCESS     read-write
+	STATUS     mandatory
+	DESCRIPTION 
+		"IP address of the dns2
+		this should be in the form of xxx.xxx.xxx.xxx
+		the default value is 192.168.0.250
+		this value must be set with knowledge"
+	::= { interface-info 9 }
+
+local-date	OBJECT-TYPE
+	SYNTAX     OCTET STRING
+	ACCESS     read-write
+	STATUS     mandatory
+	DESCRIPTION 
+		"local date in format YYYY:MM:DD"
+	::= { interface-info 10 }
+
+local-time	OBJECT-TYPE
+	SYNTAX     OCTET STRING
+	ACCESS     read-write
+	STATUS     mandatory
+	DESCRIPTION 
+		"local time in format HH:MM:SS"
+	::= { interface-info 11 }
+
+company-name  OBJECT-TYPE
+	SYNTAX     OCTET STRING
+	ACCESS     read-only
+	STATUS     mandatory
+	DESCRIPTION 
+		"Name of the manufacturer of the equipment"
+	::= { company-info 1 }
+
+company-address-1  OBJECT-TYPE
+	SYNTAX     OCTET STRING
+	ACCESS     read-only
+	STATUS     mandatory
+	DESCRIPTION 
+		"First address line"
+	::= { company-info 2 }
+
+company-address-2  OBJECT-TYPE
+	SYNTAX     OCTET STRING
+	ACCESS     read-only
+	STATUS     mandatory
+	DESCRIPTION 
+		"Second adderss line "
+	::= { company-info 3 }
+
+company-phone-number  OBJECT-TYPE
+	SYNTAX     OCTET STRING
+	ACCESS     read-only
+	STATUS     mandatory
+	DESCRIPTION 
+		"Phone number of manufacturer"
+	::= { company-info 4 }
+
+company-fax-number  OBJECT-TYPE
+	SYNTAX     OCTET STRING
+	ACCESS     read-only
+	STATUS     mandatory
+	DESCRIPTION 
+		"Manufacturer's fax number"
+	::= { company-info 5 }
+
+company-sales-email  OBJECT-TYPE
+	SYNTAX     OCTET STRING
+	ACCESS     read-only
+	STATUS     mandatory
+	DESCRIPTION 
+		"e-mail to contact for sales information"
+	::= { company-info 6 }
+
+company-support-email  OBJECT-TYPE
+	SYNTAX     OCTET STRING
+	ACCESS     read-only
+	STATUS     mandatory
+	DESCRIPTION 
+		"e-mail to contact in case you need technical support. the contact person 
+		is in the following OIDs"
+	::= { company-info 7 }
+
+company-contact-name  OBJECT-TYPE
+	SYNTAX     OCTET STRING
+	ACCESS     read-only
+	STATUS     mandatory
+	DESCRIPTION 
+		"Person to contact within the company for technical issues"
+	::= { company-info 8 }
+
+company-contact-email  OBJECT-TYPE
+	SYNTAX     OCTET STRING
+	ACCESS     read-only
+	STATUS     mandatory
+	DESCRIPTION 
+		""
+	::= { company-info 9 }
+
+company-comment  OBJECT-TYPE
+	SYNTAX     OCTET STRING
+	ACCESS     read-only
+	STATUS     mandatory
+	DESCRIPTION 
+		""
+	::= { company-info 10 }
+END
+
+
+-- This MIB was created using NuDesign Team's Visual MIBuilder (Ver 4.7).
+

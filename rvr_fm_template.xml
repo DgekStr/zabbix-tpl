@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<zabbix_export>
+    <version>7.0</version>
+    <template_groups>
+        <template_group>
+            <uuid>eb3dfc43ee4345a6b8f93bffd6172bf2</uuid>
+            <name>Broadcast FM</name>
+        </template_group>
+    </template_groups>
+    <templates>
+        <template>
+            <uuid>a1b2c3d4e5f64abcabcdefabcdef1234</uuid>
+            <template>RVR TEX-LCD FM</template>
+            <name>RVR TEX-LCD / TLW-TEX FM Transmitter</name>
+            <description>SNMPv1 monitoring RVR TEX-LCD/TLW-TEX (enterprise .13963). OIDs verified via snmpwalk.</description>
+            <groups>
+                <group>
+                    <name>Broadcast FM</name>
+                </group>
+            </groups>
+            <macros>
+                <macro>
+                    <macro>{$SNMP.COMMUNITY}</macro>
+                    <value>public</value>
+                </macro>
+                <macro>
+                    <macro>{$RVR.FWD.MIN}</macro>
+                    <value>400</value>
+                </macro>
+                <macro>
+                    <macro>{$RVR.REF.MAX}</macro>
+                    <value>50</value>
+                </macro>
+                <macro>
+                    <macro>{$RVR.TEMP.WARN}</macro>
+                    <value>55</value>
+                </macro>
+                <macro>
+                    <macro>{$RVR.TEMP.HIGH}</macro>
+                    <value>65</value>
+                </macro>
+            </macros>
+            <items>
+                <item>
+                    <uuid>b2c3d4e5f6a74bcdabcdefabcdef1001</uuid>
+                    <name>RVR: IP address</name>
+                    <type>SNMP_AGENT</type>
+                    <snmp_oid>.1.3.6.1.4.1.13963.1.1.0</snmp_oid>
+                    <key>rvr.ip</key>
+                    <delay>1h</delay>
+                    <value_type>CHAR</value_type>
+                    <tags>
+                        <tag>
+                            <tag>component</tag>
+                            <value>system</value>
+                        </tag>
+                    </tags>
+                </item>
+                <item>
+                    <uuid>b2c3d4e5f6a74bcdabcdefabcdef1002</uuid>
+                    <name>RVR: MAC address</name>
+                    <type>SNMP_AGENT</type>
+                    <snmp_oid>.1.3.6.1.4.1.13963.1.4.0</snmp_oid>
+                    <key>rvr.mac</key>
+                    <delay>1h</delay>
+                    <value_type>CHAR</value_type>
+                    <tags>
+                        <tag>
+                            <tag>component</tag>
+                            <value>system</value>
+                        </tag>
+                    </tags>
+                </item>
+                <item>
+                    <uuid>b2c3d4e5f6a74bcdabcdefabcdef1003</uuid>
+                    <name>RVR: Model</name>
+                    <type>SNMP_AGENT</type>
+                    <snmp_oid>.1.3.6.1.4.1.13963.3.1.10.0</snmp_oid>
+                    <key>rvr.model</key>
+                    <delay>1h</delay>
+                    <value_type>CHAR</value_type>
+                    <tags>
+                        <tag>
+                            <tag>component</tag>
+                            <value>system</value>
+                        </tag>
+                    </tags>
+                </item>
+                <item>
+                    <uuid>b2c3d4e5f6a74bcdabcdefabcdef1004</uuid>
+                    <name>RVR: Manufacturer</name>
+                    <type>SNMP_AGENT</type>
+                    <snmp_oid>.1.3.6.1.4.1.13963.3.1.1.0</snmp_oid>
+                    <key>rvr.vendor</key>
+                    <delay>1h</delay>
+                    <value_type>CHAR</value_type>
+                    <tags>
+                        <tag>
+                            <tag>component</tag>
+                            <value>system</value>
+                        </tag>
+                    </tags>
+                </item>
+                <item>
+                    <uuid>b2c3d4e5f6a74bcdabcdefabcdef2001</uuid>
+                    <name>RVR: Forward power</name>
+                    <type>SNMP_AGENT</type>
+                    <snmp_oid>.1.3.6.1.4.1.13963.4.100.20.1.1.1.1.0</snmp_oid>
+                    <key>rvr.pwr.fwd</key>
+                    <delay>30s</delay>
+                    <value_type>FLOAT</value_type>
+                    <units>W</units>
+                    <description>Forward power (raw x0.1 = W)</description>
+                    <preprocessing>
+                        <step>
+                            <type>MULTIPLIER</type>
+                            <parameters>
+                                <parameter>0.1</parameter>
+                            </parameters>
+                        </step>
+                    </preprocessing>
+                    <tags>
+                        <tag>
+                            <tag>component</tag>
+                            <value>rf</value>
+                        </tag>
+                    </tags>
+                    <triggers>
+                        <trigger>
+                            <uuid>c3d4e5f6a7b84cdeabcdefabcdef3001</uuid>
+                            <expression>max(/RVR TEX-LCD FM/rvr.pwr.fwd,5m)&lt;{$RVR.FWD.MIN}</expression>
+                            <name>RVR: LOW forward power</name>
+                            <priority>HIGH</priority>
+                        </trigger>
+                    </triggers>
+                </item>
+                <item>
+                    <uuid>b2c3d4e5f6a74bcdabcdefabcdef2002</uuid>
+                    <name>RVR: Reflected power</name>
+                    <type>SNMP_AGENT</type>
+                    <snmp_oid>.1.3.6.1.4.1.13963.4.100.20.1.1.1.2.0</snmp_oid>
+                    <key>rvr.pwr.ref</key>
+                    <delay>30s</delay>
+                    <value_type>FLOAT</value_type>
+                    <units>W</units>
+                    <preprocessing>
+                        <step>
+                            <type>MULTIPLIER</type>
+                            <parameters>
+                                <parameter>0.1</parameter>
+                            </parameters>
+                        </step>
+                </preprocessing>
+                    <tags>
+                        <tag>
+                            <tag>component</tag>
+                            <value>rf</value>
+                        </tag>
+                    </tags>
+                    <triggers>
+                        <trigger>
+                            <uuid>c3d4e5f6a7b84cdeabcdefabcdef3002</uuid>
+                            <expression>min(/RVR TEX-LCD FM/rvr.pwr.ref,5m)&gt;{$RVR.REF.MAX}</expression>
+                            <name>RVR: HIGH reflected power</name>
+                            <priority>AVERAGE</priority>
+                        </trigger>
+                    </triggers>
+                </item>
+                <item>
+                    <uuid>b2c3d4e5f6a74bcdabcdefabcdef2003</uuid>
+                    <name>RVR: SWR (calculated)</name>
+                    <type>CALCULATED</type>
+                    <params>(1+sqrt(last(//rvr.pwr.ref)/last(//rvr.pwr.fwd)))/(1-sqrt(last(//rvr.pwr.ref)/last(//rvr.pwr.fwd)))</params>
+                    <key>rvr.swr</key>
+                    <delay>60s</delay>
+                    <value_type>FLOAT</value_type>
+                    <description>SWR = (1+sqrt(Pr/Pf))/(1-sqrt(Pr/Pf))</description>
+                    <tags>
+                        <tag>
+                            <tag>component</tag>
+                            <value>rf</value>
+                        </tag>
+                    </tags>
+                    <triggers>
+                        <trigger>
+                            <uuid>c3d4e5f6a7b84cdeabcdefabcdef3003</uuid>
+                            <expression>min(/RVR TEX-LCD FM/rvr.swr,5m)&gt;2</expression>
+                            <name>RVR: HIGH SWR (&gt;2)</name>
+                            <priority>HIGH</priority>
+                        </trigger>
+                    </triggers>
+                </item>
+                <item>
+                    <uuid>b2c3d4e5f6a74bcdabcdefabcdef2004</uuid>
+                    <name>RVR: Temperature</name>
+                    <type>SNMP_AGENT</type>
+                    <snmp_oid>.1.3.6.1.4.1.13963.4.100.20.1.2.1.1.0</snmp_oid>
+                    <key>rvr.temp</key>
+                    <delay>30s</delay>
+                    <value_type>FLOAT</value_type>
+                    <units>&#176;C</units>
+                    <tags>
+                        <tag>
+                            <tag>component</tag>
+                            <value>environment</value>
+                        </tag>
+                    </tags>
+                    <triggers>
+                        <trigger>
+                            <uuid>c3d4e5f6a7b84cdeabcdefabcdef3004</uuid>
+                            <expression>avg(/RVR TEX-LCD FM/rvr.temp,10m)&gt;{$RVR.TEMP.WARN}</expression>
+                            <name>RVR: Temperature warning</name>
+                            <priority>WARNING</priority>
+                        </trigger>
+                        <trigger>
+                            <uuid>c3d4e5f6a7b84cdeabcdefabcdef3005</uuid>
+                            <expression>avg(/RVR TEX-LCD FM/rvr.temp,5m)&gt;{$RVR.TEMP.HIGH}</expression>
+                            <name>RVR: Temperature HIGH</name>
+                            <priority>HIGH</priority>
+                        </trigger>
+                    </triggers>
+                </item>
+                <item>
+                    <uuid>b2c3d4e5f6a74bcdabcdefabcdef2005</uuid>
+                    <name>RVR: Frequency</name>
+                    <type>SNMP_AGENT</type>
+                    <snmp_oid>.1.3.6.1.4.1.13963.4.100.20.1.2.3.1.1.0</snmp_oid>
+                    <key>rvr.freq</key>
+                    <delay>5m</delay>
+                    <value_type>FLOAT</value_type>
+                    <units>MHz</units>
+                    <preprocessing>
+                        <step>
+                            <type>MULTIPLIER</type>
+                            <parameters>
+                                <parameter>0.01</parameter>
+                            </parameters>
+                        </step>
+                    </preprocessing>
+                    <tags>
+                        <tag>
+                            <tag>component</tag>
+                            <value>rf</value>
+                        </tag>
+                    </tags>
+                    <triggers>
+                        <trigger>
+                            <uuid>c3d4e5f6a7b84cdeabcdefabcdef3006</uuid>
+                            <expression>last(/RVR TEX-LCD FM/rvr.freq,#1)&lt;&gt;last(/RVR TEX-LCD FM/rvr.freq,#2)</expression>
+                            <name>RVR: Frequency changed</name>
+                            <priority>INFO</priority>
+                            <manual_close>YES</manual_close>
+                        </trigger>
+                    </triggers>
+                </item>
+                <item>
+                    <uuid>b2c3d4e5f6a74bcdabcdefabcdef2006</uuid>
+                    <name>RVR: Audio level (L)</name>
+                    <type>SNMP_AGENT</type>
+                    <snmp_oid>.1.3.6.1.4.1.13963.4.100.20.1.2.3.1.2.0</snmp_oid>
+                    <key>rvr.audio.l</key>
+                    <delay>60s</delay>
+                    <value_type>UNSIGNED</value_type>
+                    <tags>
+                        <tag>
+                            <tag>component</tag>
+                            <value>audio</value>
+                        </tag>
+                    </tags>
+                </item>
+                <item>
+                    <uuid>b2c3d4e5f6a74bcdabcdefabcdef2007</uuid>
+                    <name>RVR: MPX / Deviation</name>
+                    <type>SNMP_AGENT</type>
+                    <snmp_oid>.1.3.6.1.4.1.13963.4.100.20.1.2.3.1.5.0</snmp_oid>
+                    <key>rvr.mpx</key>
+                    <delay>60s</delay>
+                    <value_type>UNSIGNED</value_type>
+                    <tags>
+                        <tag>
+                            <tag>component</tag>
+                            <value>audio</value>
+                        </tag>
+                    </tags>
+                </item>
+                <item>
+                    <uuid>b2c3d4e5f6a74bcdabcdefabcdef2008</uuid>
+                    <name>RVR: Modulation L</name>
+                    <type>SNMP_AGENT</type>
+                    <snmp_oid>.1.3.6.1.4.1.13963.4.100.20.1.2.3.1.6.0</snmp_oid>
+                    <key>rvr.mod.l</key>
+                    <delay>60s</delay>
+                    <value_type>UNSIGNED</value_type>
+                    <units>%</units>
+                    <tags>
+                        <tag>
+                            <tag>component</tag>
+                            <value>audio</value>
+                        </tag>
+                    </tags>
+                </item>
+                <item>
+                    <uuid>b2c3d4e5f6a74bcdabcdefabcdef2009</uuid>
+                    <name>RVR: Modulation R</name>
+                    <type>SNMP_AGENT</type>
+                    <snmp_oid>.1.3.6.1.4.1.13963.4.100.20.1.2.3.1.7.0</snmp_oid>
+                    <key>rvr.mod.r</key>
+                    <delay>60s</delay>
+                    <value_type>UNSIGNED</value_type>
+                    <units>%</units>
+                    <tags>
+                        <tag>
+                            <tag>component</tag>
+                            <value>audio</value>
+                        </tag>
+                    </tags>
+                </item>
+                <item>
+                    <uuid>b2c3d4e5f6a74bcdabcdefabcdef200a</uuid>
+                    <name>RVR: Overall status</name>
+                    <type>SNMP_AGENT</type>
+                    <snmp_oid>.1.3.6.1.4.1.13963.4.100.20.1.3.1.1.0</snmp_oid>
+                    <key>rvr.status.main</key>
+                    <delay>30s</delay>
+                    <value_type>UNSIGNED</value_type>
+                    <valuemap>
+                        <name>RVR Status</name>
+                    </valuemap>
+                    <tags>
+                        <tag>
+                            <tag>component</tag>
+                            <value>status</value>
+                        </tag>
+                    </tags>
+                </item>
+                <item>
+                    <uuid>b2c3d4e5f6a74bcdabcdefabcdef200b</uuid>
+                    <name>RVR: Interlock flag</name>
+                    <type>SNMP_AGENT</type>
+                    <snmp_oid>.1.3.6.1.4.1.13963.4.100.20.1.3.3.1.5.0</snmp_oid>
+                    <key>rvr.flag.5</key>
+                    <delay>30s</delay>
+                    <value_type>UNSIGNED</value_type>
+                    <tags>
+                        <tag>
+                            <tag>component</tag>
+                            <value>status</value>
+                        </tag>
+                    </tags>
+                </item>
+                <item>
+                    <uuid>b2c3d4e5f6a74bcdabcdefabcdef200c</uuid>
+                    <name>RVR: PA / Fold-back flag</name>
+                    <type>SNMP_AGENT</type>
+                    <snmp_oid>.1.3.6.1.4.1.13963.4.100.20.1.3.3.1.7.0</snmp_oid>
+                    <key>rvr.flag.7</key>
+                    <delay>30s</delay>
+                    <value_type>UNSIGNED</value_type>
+                    <tags>
+                        <tag>
+                            <tag>component</tag>
+                            <value>status</value>
+                        </tag>
+                    </tags>
+                </item>
+                <item>
+                    <uuid>b2c3d4e5f6a74bcdabcdefabcdef200d</uuid>
+                    <name>RVR: SNMP availability</name>
+                    <type>SNMP_AGENT</type>
+                    <snmp_oid>.1.3.6.1.4.1.13963.1.1.0</snmp_oid>
+                    <key>rvr.available</key>
+                    <delay>60s</delay>
+                    <value_type>UNSIGNED</value_type>
+                    <preprocessing>
+                        <step>
+                            <type>REGEX</type>
+                <parameters>
+                                <parameter>.+</parameter>
+                                <parameter>1</parameter>
+                            </parameters>
+                        </step>
+                    </preprocessing>
+                    <tags>
+                        <tag>
+                            <tag>component</tag>
+                            <value>system</value>
+                        </tag>
+                    </tags>
+                    <triggers>
+                        <trigger>
+                            <uuid>c3d4e5f6a7b84cdeabcdefabcdef3007</uuid>
+                            <expression>nodata(/RVR TEX-LCD FM/rvr.available,5m)=1</expression>
+                            <name>RVR: no SNMP data (5m)</name>
+                            <priority>DISASTER</priority>
+                            <manual_close>YES</manual_close>
+                </trigger>
+                    </triggers>
+                </item>
+            </items>
+            <valuemaps>
+                <valuemap>
+                    <uuid>d4e5f6a7b8c94deeabcdefabcdef4001</uuid>
+                    <name>RVR Status</name>
+                    <mappings>
+                        <mapping>
+                            <value>0</value>
+                            <newvalue>OFF</newvalue>
+                        </mapping>
+                        <mapping>
+                            <value>1</value>
+                            <newvalue>ON</newvalue>
+                        </mapping>
+                        <mapping>
+                            <value>2</value>
+                            <newvalue>OK / Normal</newvalue>
+                        </mapping>
+                        <mapping>
+                            <value>3</value>
+                            <newvalue>Warning</newvalue>
+                        </mapping>
+                        <mapping>
+                            <value>4</value>
+                            <newvalue>Alarm</newvalue>
+                        </mapping>
+                    </mappings>
+                </valuemap>
+            </valuemaps>
+        </template>
+    </templates>
+</zabbix_export>
