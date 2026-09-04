@@ -42,6 +42,15 @@
 - Serial number: `1A14/11060`
 - Тип: `Amplifier: FM - 13`
 
+#### `mikrotec/zbx_mikrotec.xml`
+Шаблон для FM-передатчика Mikrotec:
+
+- Модель: `TF100/TF250`
+- Название в шаблоне: `Radio-transmitter-Microtec`
+- Описание: `Для Радио-передатчиков Microtec`
+
+- Исходный XML-шаблон был добавлен отдельно; MIB-файл в исходной папке не найден.
+
 ### MIB-файлы
 
 Папка `mib/` содержит MIB-файлы для FM-передатчиков RVR, которые можно использовать для справки, сопоставления OID и расширения шаблонов:
@@ -56,6 +65,7 @@
 - MIB-файлы добавлены как сопроводительная документация для OID и дальнейшей доработки.
 - Для ОКБ Альфа MIB-файл также включён в репозиторий для справки и сопоставления OID.
 - Для Vigiton в репозиторий добавлен готовый XML-шаблон; MIB-файл будет добавляться отдельно при наличии проверенной версии.
+- Для Mikrotec в репозиторий добавлен готовый XML-шаблон; MIB-файл в исходной папке отсутствовал.
 
 ## English
 
@@ -99,6 +109,15 @@ Template for the Vigiton FM transmitter:
 - Serial number: `1A14/11060`
 - Type: `Amplifier: FM - 13`
 
+#### `mikrotec/zbx_mikrotec.xml`
+Template for the Mikrotec FM transmitter:
+
+- Model: `TF100/TF250`
+- Template name: `Radio-transmitter-Microtec`
+- Description: `For Microtec radio transmitters`
+
+- The source XML template was added as-is; no MIB file was found in the source folder.
+
 ### MIB files
 
 The `mib/` directory contains FM transmitter MIB files for reference, OID lookup, and future template extensions:
@@ -113,6 +132,7 @@ The `mib/` directory contains FM transmitter MIB files for reference, OID lookup
 - The MIB files are included as supporting documentation for OID mapping and custom item development.
 - The OKB Alfa MIB file is also included for OID reference and future template work.
 - For Vigiton, a verified XML template is included in the repository; a MIB file can be added later when a validated version is available.
+- For Mikrotec, a ready XML template is included in the repository; the source folder did not contain a MIB file.
 
 ## Repository
 
