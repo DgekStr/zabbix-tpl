@@ -1,0 +1,2527 @@
+zabbix_export:
+  version: '7.2'
+  template_groups:
+  - uuid: 67f9ed6421b24a9a9f962e079126727f
+    name: Templates/Network devices
+  templates:
+  - uuid: 3934cecdb24847a399cef2cd2fa00734
+    template: DB6400 by DEVA Broadcast
+    name: DB6400 - Advanced FM and Digital Radio 4-Band Processor
+    description: 'Zabbix 7.2.x template for the DEVA Broadcast DB6400 Advanced FM and Digital Radio 4-Band Processor.
+
+
+      Built from DB6400-MIB.mib. SNMP objects are polled by numeric OID so no MIB installation is required on the Zabbix server.
+
+
+      Fixed-point MIB types are converted with Zabbix preprocessing:
+
+      - Fr8p8  -> x 0.00390625 (/256)
+
+      - Fr9p7  -> x 0.0078125 (/128)
+
+      - Ix10   -> x 0.1 (/10)
+
+
+      Set the SNMP community in {$SNMP_COMMUNITY}. The SNMP interface port is configured on the host (use 1161 for the supplied
+      test device; the default SNMP port is 161).'
+    groups:
+    - name: Templates/Network devices
+    macros:
+    - macro: '{$SNMP_COMMUNITY}'
+      value: public
+      description: SNMPv2c read community used by the DB6400.
+    - macro: '{$SNMP_PORT}'
+      value: '161'
+      description: SNMP agent port. Override with 1161 for the test device.
+    valuemaps:
+    - uuid: 3e126441fd9c49539e8cd2f27467d46c
+      name: DB6400 input source
+      mappings:
+      - value: '0'
+        newvalue: Not used
+      - value: '1'
+        newvalue: Main analog
+      - value: '2'
+        newvalue: AUX analog
+      - value: '3'
+        newvalue: Main digital
+      - value: '4'
+        newvalue: AUX digital
+      - value: '5'
+        newvalue: MP3 player
+      - value: '6'
+        newvalue: IP stream
+    - uuid: 00adaa33e56a4cc784ad02fbbbe57f83
+      name: DB6400 source applied by
+      mappings:
+      - value: '1'
+        newvalue: Backup active
+      - value: '2'
+        newvalue: Main recovered
+    - uuid: cc515c0459394ba3b53a53ec257c76a6
+      name: DB6400 preset
+      mappings:
+      - value: '0'
+        newvalue: User 1
+      - value: '1'
+        newvalue: User 2
+      - value: '2'
+        newvalue: User 3
+      - value: '3'
+        newvalue: User 4
+      - value: '4'
+        newvalue: User 5
+      - value: '5'
+        newvalue: User 6
+      - value: '6'
+        newvalue: User 7
+      - value: '7'
+        newvalue: User 8
+      - value: '8'
+        newvalue: User 9
+      - value: '9'
+        newvalue: User 10
+      - value: '10'
+        newvalue: Factory 1
+      - value: '11'
+        newvalue: Factory 2
+      - value: '12'
+        newvalue: Factory 3
+      - value: '13'
+        newvalue: Factory 4
+      - value: '14'
+        newvalue: Factory 5
+      - value: '15'
+        newvalue: Factory 6
+      - value: '16'
+        newvalue: Factory 7
+      - value: '17'
+        newvalue: Factory 8
+      - value: '18'
+        newvalue: Factory 9
+      - value: '19'
+        newvalue: Factory 10
+    - uuid: 484606c5ccb34d52b51aeafd392eccdc
+      name: DB6400 preset applied by
+      mappings:
+      - value: '3'
+        newvalue: User selected
+      - value: '4'
+        newvalue: GPI triggered
+      - value: '5'
+        newvalue: Daypart triggered
+    - uuid: 6771fb1a3631425dbea8a861bbdf3144
+      name: DB6400 enabled/disabled
+      mappings:
+      - value: '3'
+        newvalue: Enabled
+      - value: '4'
+        newvalue: Disabled
+    - uuid: 86d561ffe6de4930b8d1d43c050df600
+      name: DB6400 signal generator state
+      mappings:
+      - value: '1'
+        newvalue: 'Off'
+      - value: '2'
+        newvalue: 'On'
+    - uuid: 95f04e4b79e94f659a9215cdf3a80d92
+      name: DB6400 signal generator channel
+      mappings:
+      - value: '0'
+        newvalue: Left + Right
+      - value: '1'
+        newvalue: Left - Right
+      - value: '2'
+        newvalue: Left
+      - value: '3'
+        newvalue: Right
+    - uuid: 127f781978f34a17a83ddfdc698f00a7
+      name: DB6400 stream decoder
+      mappings:
+      - value: '1'
+        newvalue: Auto
+      - value: '2'
+        newvalue: MP3 auto
+      - value: '3'
+        newvalue: HE-AAC auto
+      - value: '4'
+        newvalue: PCM 32 kHz
+      - value: '5'
+        newvalue: PCM 44.1 kHz
+      - value: '6'
+        newvalue: PCM 48 kHz
+    - uuid: e1a64086559345bfbe2cf7d2c6e66cc4
+      name: DB6400 file player order
+      mappings:
+      - value: '0'
+        newvalue: A-Z
+      - value: '1'
+        newvalue: Z-A
+      - value: '2'
+        newvalue: Shuffle
+      - value: '3'
+        newvalue: Playlist
+      - value: '4'
+        newvalue: Shuffled playlist
+    - uuid: bbfb368479cc46abaf67287a8d6a5ff4
+      name: DB6400 de-emphasis
+      mappings:
+      - value: '0'
+        newvalue: Flat
+      - value: '1'
+        newvalue: 50 us
+      - value: '2'
+        newvalue: 75 us
+    - uuid: 418ad9b393644771af544b37be15d7ce
+      name: DB6400 sample rate
+      mappings:
+      - value: '0'
+        newvalue: Not used
+      - value: '1'
+        newvalue: 32 kHz
+      - value: '2'
+        newvalue: 44.1 kHz
+      - value: '3'
+        newvalue: 48 kHz
+      - value: '4'
+        newvalue: 88.2 kHz
+      - value: '5'
+        newvalue: 96 kHz
+      - value: '6'
+        newvalue: 176.4 kHz
+      - value: '7'
+        newvalue: 192 kHz
+      - value: '8'
+        newvalue: External sync
+    - uuid: 8ff35c5684f6472b9d5dc28a816cc4b2
+      name: DB6400 output sample rate
+      mappings:
+      - value: '1'
+        newvalue: 32 kHz
+      - value: '2'
+        newvalue: 44.1 kHz
+      - value: '3'
+        newvalue: 48 kHz
+      - value: '4'
+        newvalue: 88.2 kHz
+      - value: '5'
+        newvalue: 96 kHz
+      - value: '6'
+        newvalue: 176.4 kHz
+      - value: '7'
+        newvalue: 192 kHz
+      - value: '8'
+        newvalue: External sync
+    - uuid: 434bfa0b6870486ca28ff2c3379ce2bd
+      name: DB6400 screen saver
+      mappings:
+      - value: '0'
+        newvalue: Disabled
+      - value: '1'
+        newvalue: 1 minute
+      - value: '2'
+        newvalue: 2 minutes
+      - value: '3'
+        newvalue: 5 minutes
+      - value: '4'
+        newvalue: 10 minutes
+    - uuid: 9663ac8f94874109b0b62827f52a8ab5
+      name: DB6400 home screen
+      mappings:
+      - value: '0'
+        newvalue: RDS info
+      - value: '1'
+        newvalue: All inputs
+      - value: '2'
+        newvalue: Audio processing
+      - value: '3'
+        newvalue: Input L/R
+      - value: '4'
+        newvalue: Graphs
+    - uuid: 669ffc7c0e6a46b1979fb179e538fa1d
+      name: DB6400 SMTP connection type
+      mappings:
+      - value: '0'
+        newvalue: Regular
+      - value: '1'
+        newvalue: Encrypted
+    - uuid: e3718aab88c84dc58ca3b65e06821072
+      name: DB6400 AES/EBU lock
+      mappings:
+      - value: '0'
+        newvalue: No lock
+      - value: '1'
+        newvalue: Locked
+    items:
+    - uuid: 2148213812cb463b8cc0c4d4d79941c9
+      name: Firmware revision
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.1.1.0
+      key: db6400.fwrev
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: CHAR
+      description: 'MIB: DB6400-MIB::fwrev.0 (DisplayString).'
+      tags:
+      - tag: component
+        value: inventory
+    - uuid: eb43c0d28f53471da18486bca0364469
+      name: Serial number
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.1.2.0
+      key: db6400.sernum
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: CHAR
+      description: 'MIB: DB6400-MIB::sernum.0 (DisplayString).'
+      tags:
+      - tag: component
+        value: inventory
+    - uuid: 19491b05c6144bfcae2708eb6efca12d
+      name: Device alias
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.5.1.0
+      key: db6400.alias
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: CHAR
+      description: 'MIB: DB6400-MIB::alias.0 (DisplayString).'
+      tags:
+      - tag: component
+        value: inventory
+    - uuid: 0b76084fb7184042940dc3cdf35b5116
+      name: Current monitoring source
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.1.0
+      key: db6400.mntr.source
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: UNSIGNED
+      valuemap:
+        name: DB6400 input source
+      description: 'MIB: DB6400-MIB::mntrSource.0.'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: e6a1732d181946e6a5fa57e2a3496b6a
+      name: Monitoring source applied by
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.2.0
+      key: db6400.mntr.source.appliedby
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: UNSIGNED
+      valuemap:
+        name: DB6400 source applied by
+      description: 'MIB: DB6400-MIB::mntrSourceAppliedby.0.'
+      tags:
+      - tag: component
+        value: monitoring
+      triggers:
+      - uuid: 60c9b8c66b8d43bcb38928af1e031e65
+        expression: last(/DB6400 by DEVA Broadcast/db6400.mntr.source.appliedby)=1
+        name: 'DB6400: Backup input source is active'
+        priority: WARNING
+        description: The processor is using a backup/fallback monitoring source.
+        tags:
+        - tag: scope
+          value: signal
+        - tag: component
+          value: input
+    - uuid: 89c85ccaf94a4c7e879d27cdd2dab17e
+      name: Current preset
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.3.0
+      key: db6400.mntr.preset
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: UNSIGNED
+      valuemap:
+        name: DB6400 preset
+      description: 'MIB: DB6400-MIB::mntrPreset.0.'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: 7fdb3ba4e968422f8a6138c742d4c701
+      name: Preset applied by
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.4.0
+      key: db6400.mntr.preset.appliedby
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: UNSIGNED
+      valuemap:
+        name: DB6400 preset applied by
+      description: 'MIB: DB6400-MIB::mntrPresetAppliedby.0.'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: a6077e9b274947f3bcfa6c606461ef84
+      name: Input L level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.5.0
+      key: db6400.mntr.input.l.value
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.5.0. Type Fr9p7; converted to real value by multiplying by 0.0078125.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.0078125'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: df0329f117ef4b848e9de659cf37c1ab
+      name: Input L average level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.6.0
+      key: db6400.mntr.input.l.avr
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.6.0. Type Fr9p7; converted to real value by multiplying by 0.0078125.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.0078125'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: a03b3b2bc92746b692e2205bc19e781d
+      name: Input L peak level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.7.0
+      key: db6400.mntr.input.l.peak
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.7.0. Type Fr9p7; converted to real value by multiplying by 0.0078125.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.0078125'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: b4e937d2ada443b9bb52d3581812ac94
+      name: Input R level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.8.0
+      key: db6400.mntr.input.r.value
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.8.0. Type Fr9p7; converted to real value by multiplying by 0.0078125.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.0078125'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: acc7b4dbbe3c40ef8bbd4e798b7a2dba
+      name: Input R average level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.9.0
+      key: db6400.mntr.input.r.avr
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.9.0. Type Fr9p7; converted to real value by multiplying by 0.0078125.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.0078125'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: 546007373f334511863d7ed274cd1379
+      name: Input R peak level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.10.0
+      key: db6400.mntr.input.r.peak
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.10.0. Type Fr9p7; converted to real value by multiplying by 0.0078125.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.0078125'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: 842fb764b24445609e67d1d06d99adf6
+      name: Output L level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.11.0
+      key: db6400.mntr.output.l.value
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.11.0. Type Fr8p8; converted to real value by multiplying by 0.00390625.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.00390625'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: 18997a0e7a634226a914f9c3edc137c4
+      name: Output L average level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.12.0
+      key: db6400.mntr.output.l.avr
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.12.0. Type Fr8p8; converted to real value by multiplying by 0.00390625.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.00390625'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: 209ebf3b85c7464584dd12e023197ca0
+      name: Output L peak level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.13.0
+      key: db6400.mntr.output.l.peak
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.13.0. Type Fr8p8; converted to real value by multiplying by 0.00390625.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.00390625'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: 81cb55ee8f324720af09ab8da5ef0f74
+      name: Output R level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.14.0
+      key: db6400.mntr.output.r.value
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.14.0. Type Fr8p8; converted to real value by multiplying by 0.00390625.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.00390625'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: 5bc75ed3d6e948bdbdcd89a13b2ff7bd
+      name: Output R average level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.15.0
+      key: db6400.mntr.output.r.avr
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.15.0. Type Fr8p8; converted to real value by multiplying by 0.00390625.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.00390625'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: 9b4532bdb0dc4b7dbaa147f236a41514
+      name: Output R peak level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.16.0
+      key: db6400.mntr.output.r.peak
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.16.0. Type Fr8p8; converted to real value by multiplying by 0.00390625.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.00390625'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: c4d3b60a42914598b2b78a8a2a071d38
+      name: MPX deviation
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.17.0
+      key: db6400.mntr.mpx.dev.value
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      description: 'MIB: DB6400-MIB::monitoring.17.0. Type Fr9p7; converted to real value by multiplying by 0.0078125.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.0078125'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: 584c19af37c64e81a3a29f9d583c5784
+      name: MPX deviation average
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.18.0
+      key: db6400.mntr.mpx.dev.avr
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      description: 'MIB: DB6400-MIB::monitoring.18.0. Type Fr9p7; converted to real value by multiplying by 0.0078125.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.0078125'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: 6bffff8cd05b4fb0aeb5b1ab71017eb4
+      name: MPX deviation peak
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.19.0
+      key: db6400.mntr.mpx.dev.peak
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      description: 'MIB: DB6400-MIB::monitoring.19.0. Type Fr9p7; converted to real value by multiplying by 0.0078125.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.0078125'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: 21921cebef3542abb07735c31a4d1956
+      name: MPX power
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.20.0
+      key: db6400.mntr.mpx.power.value
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      description: 'MIB: DB6400-MIB::monitoring.20.0. Type Fr8p8; converted to real value by multiplying by 0.00390625.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.00390625'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: eb8eaf7ba4d9453ca90dbcabc908b0c0
+      name: MPX power average
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.21.0
+      key: db6400.mntr.mpx.power.avr
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      description: 'MIB: DB6400-MIB::monitoring.21.0. Type Fr8p8; converted to real value by multiplying by 0.00390625.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.00390625'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: f197757d9c0140a09c0a52a2dcc5bd9d
+      name: MPX power peak
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.22.0
+      key: db6400.mntr.mpx.power.peak
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      description: 'MIB: DB6400-MIB::monitoring.22.0. Type Fr8p8; converted to real value by multiplying by 0.00390625.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.00390625'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: a5c2942187c84764944c1ea93221e26a
+      name: Analog MAIN L level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.23.0
+      key: db6400.mntr.amain.l.value
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.23.0. Type Fr9p7; converted to real value by multiplying by 0.0078125.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.0078125'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: 35ec82d36ef04dd3acc6c72a62b33cc6
+      name: Analog MAIN L average level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.24.0
+      key: db6400.mntr.amain.l.avr
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.24.0. Type Fr9p7; converted to real value by multiplying by 0.0078125.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.0078125'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: 44c8fe843ca44dc484f65c50d2b3259e
+      name: Analog MAIN L peak level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.25.0
+      key: db6400.mntr.amain.l.peak
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.25.0. Type Fr9p7; converted to real value by multiplying by 0.0078125.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.0078125'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: f8d4ab9b659e4a0f8b8e881acf00bc13
+      name: Analog MAIN R level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.26.0
+      key: db6400.mntr.amain.r.value
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.26.0. Type Fr9p7; converted to real value by multiplying by 0.0078125.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.0078125'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: 7196ecc4d43046e8aa2b01ab605bd03e
+      name: Analog MAIN R average level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.27.0
+      key: db6400.mntr.amain.r.avr
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.27.0. Type Fr9p7; converted to real value by multiplying by 0.0078125.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.0078125'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: bdf60bf9c879427c86ad6ce66b8a8980
+      name: Analog MAIN R peak level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.28.0
+      key: db6400.mntr.amain.r.peak
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.28.0. Type Fr9p7; converted to real value by multiplying by 0.0078125.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.0078125'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: df6ff2ab0f3c4719b24610b0a8cb8eea
+      name: Analog AUX L level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.29.0
+      key: db6400.mntr.aaux.l.value
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.29.0. Type Fr9p7; converted to real value by multiplying by 0.0078125.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.0078125'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: f764e77ab44742cabb0e19b8402e11eb
+      name: Analog AUX L average level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.30.0
+      key: db6400.mntr.aaux.l.avr
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.30.0. Type Fr9p7; converted to real value by multiplying by 0.0078125.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.0078125'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: 30ff0c4a0b634c9099b06bff6b7824d9
+      name: Analog AUX L peak level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.31.0
+      key: db6400.mntr.aaux.l.peak
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.31.0. Type Fr9p7; converted to real value by multiplying by 0.0078125.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.0078125'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: 5012a4f9e79049459f70f43688b2cd57
+      name: Analog AUX R level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.32.0
+      key: db6400.mntr.aaux.r.value
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.32.0. Type Fr9p7; converted to real value by multiplying by 0.0078125.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.0078125'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: 58b46083c78245148cbbcf51d7ba22be
+      name: Analog AUX R average level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.33.0
+      key: db6400.mntr.aaux.r.avr
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.33.0. Type Fr9p7; converted to real value by multiplying by 0.0078125.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.0078125'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: 786a7a201aba47739e1f74024f5bd40f
+      name: Analog AUX R peak level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.34.0
+      key: db6400.mntr.aaux.r.peak
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.34.0. Type Fr9p7; converted to real value by multiplying by 0.0078125.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.0078125'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: caab003dccc44429bd28129b46da5dbe
+      name: Digital MAIN L level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.35.0
+      key: db6400.mntr.dmain.l.value
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.35.0. Type Fr9p7; converted to real value by multiplying by 0.0078125.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.0078125'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: 43ccd50a8bf6487d99b22bb7e943ad8d
+      name: Digital MAIN L average level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.36.0
+      key: db6400.mntr.dmain.l.avr
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.36.0. Type Fr9p7; converted to real value by multiplying by 0.0078125.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.0078125'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: 5de8d67e062c412e8f9061ee58b15a71
+      name: Digital MAIN L peak level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.37.0
+      key: db6400.mntr.dmain.l.peak
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.37.0. Type Fr9p7; converted to real value by multiplying by 0.0078125.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.0078125'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: 1cdc7205e8824ccb80efa95a6900e4a6
+      name: Digital MAIN R level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.38.0
+      key: db6400.mntr.dmain.r.value
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.38.0. Type Fr9p7; converted to real value by multiplying by 0.0078125.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.0078125'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: bd7102795e204d7f8b25c5d1fd5b269c
+      name: Digital MAIN R average level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.39.0
+      key: db6400.mntr.dmain.r.avr
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.39.0. Type Fr9p7; converted to real value by multiplying by 0.0078125.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.0078125'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: deef79b0c2c74ae2a67d09fe40798f36
+      name: Digital MAIN R peak level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.40.0
+      key: db6400.mntr.dmain.r.peak
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.40.0. Type Fr9p7; converted to real value by multiplying by 0.0078125.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.0078125'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: ba82468582a84bbeae077096541a7baf
+      name: Digital AUX L level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.41.0
+      key: db6400.mntr.daux.l.value
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.41.0. Type Fr9p7; converted to real value by multiplying by 0.0078125.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.0078125'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: a411ec8ebc9844d5bdd7f40fe2fbd7c6
+      name: Digital AUX L average level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.42.0
+      key: db6400.mntr.daux.l.avr
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.42.0. Type Fr9p7; converted to real value by multiplying by 0.0078125.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.0078125'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: f13f93bf9169480682b6f8a9f4c8febe
+      name: Digital AUX L peak level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.43.0
+      key: db6400.mntr.daux.l.peak
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.43.0. Type Fr9p7; converted to real value by multiplying by 0.0078125.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.0078125'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: e25084f4b84d49e9ae7e3f495bff4fd2
+      name: Digital AUX R level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.44.0
+      key: db6400.mntr.daux.r.value
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.44.0. Type Fr9p7; converted to real value by multiplying by 0.0078125.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.0078125'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: 6570322e41ea447eb13c50b8a71b08dd
+      name: Digital AUX R average level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.45.0
+      key: db6400.mntr.daux.r.avr
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.45.0. Type Fr9p7; converted to real value by multiplying by 0.0078125.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.0078125'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: 7599ae1f8f2245fe92017ccd1c0e7765
+      name: Digital AUX R peak level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.46.0
+      key: db6400.mntr.daux.r.peak
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.46.0. Type Fr9p7; converted to real value by multiplying by 0.0078125.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.0078125'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: 55234936ed13418384ae043558fb93d2
+      name: MP3 player L level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.47.0
+      key: db6400.mntr.mp3.l.value
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.47.0. Type Fr8p8; converted to real value by multiplying by 0.00390625.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.00390625'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: deba51bdd9234ef392f2c47c77b07ee3
+      name: MP3 player L average level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.48.0
+      key: db6400.mntr.mp3.l.avr
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.48.0. Type Fr8p8; converted to real value by multiplying by 0.00390625.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.00390625'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: b31d056386c845f5bdcffeb2de1849e1
+      name: MP3 player L peak level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.49.0
+      key: db6400.mntr.mp3.l.peak
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.49.0. Type Fr8p8; converted to real value by multiplying by 0.00390625.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.00390625'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: 07d6f21fd7f94656950a8c16004d187a
+      name: MP3 player R level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.50.0
+      key: db6400.mntr.mp3.r.value
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.50.0. Type Fr8p8; converted to real value by multiplying by 0.00390625.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.00390625'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: 340d631e730b4bd7aeb1da0f694b622f
+      name: MP3 player R average level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.51.0
+      key: db6400.mntr.mp3.r.avr
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.51.0. Type Fr8p8; converted to real value by multiplying by 0.00390625.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.00390625'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: c71be542f2fe4a3ea79744333e38c096
+      name: MP3 player R peak level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.52.0
+      key: db6400.mntr.mp3.r.peak
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.52.0. Type Fr8p8; converted to real value by multiplying by 0.00390625.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.00390625'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: 20ee63bbedf74f3f932fc59e68c1692a
+      name: IP stream L level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.53.0
+      key: db6400.mntr.ip.l.value
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.53.0. Type Fr8p8; converted to real value by multiplying by 0.00390625.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.00390625'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: 8cc804ebb78e48af9f3f3998d20341a5
+      name: IP stream L average level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.54.0
+      key: db6400.mntr.ip.l.avr
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.54.0. Type Fr8p8; converted to real value by multiplying by 0.00390625.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.00390625'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: fd9f81b392f84e4189ac5464d2356cc6
+      name: IP stream L peak level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.55.0
+      key: db6400.mntr.ip.l.peak
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.55.0. Type Fr8p8; converted to real value by multiplying by 0.00390625.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.00390625'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: 9a16f175e9484e3eb14ce3937b1962cf
+      name: IP stream R level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.56.0
+      key: db6400.mntr.ip.r.value
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.56.0. Type Fr8p8; converted to real value by multiplying by 0.00390625.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.00390625'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: 64f9be60ceb741beb0ee281bd12fa7dc
+      name: IP stream R average level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.57.0
+      key: db6400.mntr.ip.r.avr
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.57.0. Type Fr8p8; converted to real value by multiplying by 0.00390625.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.00390625'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: e82abe832ec846c98bfa19459f72dab1
+      name: IP stream R peak level
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.58.0
+      key: db6400.mntr.ip.r.peak
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::monitoring.58.0. Type Fr8p8; converted to real value by multiplying by 0.00390625.'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.00390625'
+      tags:
+      - tag: component
+        value: monitoring
+    - uuid: 74324ab12a3d44f2a634f73a30f03568
+      name: Digital MAIN AES/EBU lock
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.59.0
+      key: db6400.mntr.dmain.aeslock
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: UNSIGNED
+      valuemap:
+        name: DB6400 AES/EBU lock
+      description: 'MIB: DB6400-MIB::mntrDmainAESLock.0.'
+      tags:
+      - tag: component
+        value: monitoring
+      triggers:
+      - uuid: 7328db0418954ad18face7e830b4f060
+        expression: last(/DB6400 by DEVA Broadcast/db6400.mntr.dmain.aeslock)=0
+        name: 'DB6400: Digital MAIN AES/EBU input lock lost'
+        priority: WARNING
+        description: The main AES/EBU digital input no longer has a valid lock.
+        tags:
+        - tag: scope
+          value: signal
+        - tag: component
+          value: digital-main
+    - uuid: cc953cfe87604d4f91b37660a7164fa3
+      name: Digital AUX AES/EBU lock
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.3.60.0
+      key: db6400.mntr.daux.aeslock
+      delay: 1m
+      history: 7d
+      trends: 365d
+      value_type: UNSIGNED
+      valuemap:
+        name: DB6400 AES/EBU lock
+      description: 'MIB: DB6400-MIB::mntrDauxAESLock.0.'
+      tags:
+      - tag: component
+        value: monitoring
+      triggers:
+      - uuid: 2f749c265d4b4e169e0ca7613367d81e
+        expression: last(/DB6400 by DEVA Broadcast/db6400.mntr.daux.aeslock)=0
+        name: 'DB6400: Digital AUX AES/EBU input lock lost'
+        priority: WARNING
+        description: The auxiliary AES/EBU digital input no longer has a valid lock.
+        tags:
+        - tag: scope
+          value: signal
+        - tag: component
+          value: digital-aux
+    - uuid: 3cdc2eb687d8420e805c1c744b19c37b
+      name: Input source
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.1.1.0
+      key: db6400.input.select
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      valuemap:
+        name: DB6400 input source
+      description: 'MIB: DB6400-MIB::inSelect.0.'
+      tags:
+      - tag: component
+        value: input
+    - uuid: e6efb29317244096a8364da5c636f60d
+      name: Input gain
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.1.2.0
+      key: db6400.input.gain
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::inGain.0 (Integer32, dB).'
+      tags:
+      - tag: component
+        value: input
+    - uuid: 2bfe7c2311b54591be66177adae83d66
+      name: Bypass gain
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.1.3.0
+      key: db6400.input.bypass.gain
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::bypassGain.0 (Ix10).'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.1'
+      tags:
+      - tag: component
+        value: input
+    - uuid: d98c254ef7e548ae854c43ef67dc61eb
+      name: Input right trim
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.1.4.0
+      key: db6400.input.rtrim
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::inRTrim.0 (Ix10).'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.1'
+      tags:
+      - tag: component
+        value: input
+    - uuid: 1485919e173d4d838ef10760b9f8e9ec
+      name: Input analog MAIN volume
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.1.5.0
+      key: db6400.input.vol.analog.main
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::volAnaM.0 (Ix10).'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.1'
+      tags:
+      - tag: component
+        value: input
+    - uuid: 767c0cc47aa34e1ab1eb795ac557ac6b
+      name: Input analog AUX volume
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.1.6.0
+      key: db6400.input.vol.analog.aux
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::volAnaA.0 (Ix10).'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.1'
+      tags:
+      - tag: component
+        value: input
+    - uuid: 1a09c144d6624f26815bbf027bb34340
+      name: Fallback input 1
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.1.7.1.0
+      key: db6400.input.fallback1
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      valuemap:
+        name: DB6400 input source
+      description: 'MIB: DB6400-MIB::fbackinp1.0.'
+      tags:
+      - tag: component
+        value: input
+    - uuid: f1ebf66a4bef4292b92675027cc657ad
+      name: Fallback input 2
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.1.7.2.0
+      key: db6400.input.fallback2
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      valuemap:
+        name: DB6400 input source
+      description: 'MIB: DB6400-MIB::fbackinp2.0.'
+      tags:
+      - tag: component
+        value: input
+    - uuid: f64b02316def4c06978d41d71f1a65cb
+      name: Fallback input 3
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.1.7.3.0
+      key: db6400.input.fallback3
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      valuemap:
+        name: DB6400 input source
+      description: 'MIB: DB6400-MIB::fbackinp3.0.'
+      tags:
+      - tag: component
+        value: input
+    - uuid: d1f0933bfc9042c686049de781da9576
+      name: Fallback input threshold
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.1.7.4.0
+      key: db6400.input.fallback.threshold
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::fbackth.0 (Integer32, dB).'
+      tags:
+      - tag: component
+        value: input
+    - uuid: b460f145ca1e408b82b4283ad902a812
+      name: Fallback input timeout
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.1.7.5.0
+      key: db6400.input.fallback.timeout
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      units: s
+      description: 'MIB: DB6400-MIB::fbacktout.0 (seconds).'
+      tags:
+      - tag: component
+        value: input
+    - uuid: c16cece30b0e40c3aa3c2bc2013a0282
+      name: Test tone generator state
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.1.8.1.0
+      key: db6400.testtone.enable
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      valuemap:
+        name: DB6400 signal generator state
+      description: 'MIB: DB6400-MIB::sgEnable.0.'
+      tags:
+      - tag: component
+        value: input
+    - uuid: d4b3060c67c646ee8e04d28c47b3e624
+      name: Test tone frequency
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.1.8.2.0
+      key: db6400.testtone.frequency
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      units: Hz
+      description: 'MIB: DB6400-MIB::sgFreq.0.'
+      tags:
+      - tag: component
+        value: input
+    - uuid: 0655bae5c13f4e818a259f442cd881b1
+      name: Test tone amplitude
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.1.8.3.0
+      key: db6400.testtone.amplitude
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::sgAmp.0 (Integer32, dB).'
+      tags:
+      - tag: component
+        value: input
+    - uuid: 21242563e0d04fdaa7e80a0a46a4407a
+      name: Test tone channel
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.1.8.4.0
+      key: db6400.testtone.channel
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      valuemap:
+        name: DB6400 signal generator channel
+      description: 'MIB: DB6400-MIB::sgChan.0.'
+      tags:
+      - tag: component
+        value: input
+    - uuid: d54e5f56fff34e22b1e55e7d32795aac
+      name: Stream decoder
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.1.9.2.0
+      key: db6400.stream.decoder
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      valuemap:
+        name: DB6400 stream decoder
+      description: 'MIB: DB6400-MIB::strmdec1.0.'
+      tags:
+      - tag: component
+        value: input
+    - uuid: 4ac97947a1c34aaf939f62c6bd9f60e3
+      name: Stream decoder channels
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.1.9.3.0
+      key: db6400.stream.channels
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      description: 'MIB: DB6400-MIB::strmchan1.0 (1-2).'
+      tags:
+      - tag: component
+        value: input
+    - uuid: 93ccabfcbdf745aa9b63ca7f2c75193d
+      name: Stream data pre-buffer
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.1.9.4.0
+      key: db6400.stream.pre_buffer
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      description: 'MIB: DB6400-MIB::strmprebuf1.0 (5-100).'
+      tags:
+      - tag: component
+        value: input
+    - uuid: ec48660845be40bfb672bf1126ca54ab
+      name: Stream buffering timeout
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.1.9.5.0
+      key: db6400.stream.buffer_timeout
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      units: s
+      description: 'MIB: DB6400-MIB::strmbtout1.0 (seconds).'
+      tags:
+      - tag: component
+        value: input
+    - uuid: c6d7f5e7b0f24d90b5222886025668ab
+      name: Stream audio gain
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.1.9.6.0
+      key: db6400.stream.gain
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::strmgain1.0 (Integer32, dB).'
+      tags:
+      - tag: component
+        value: input
+    - uuid: c3304753efce4bed80b03ce886048876
+      name: File player order
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.1.10.0
+      key: db6400.player.order
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      valuemap:
+        name: DB6400 file player order
+      description: 'MIB: DB6400-MIB::fporder.0.'
+      tags:
+      - tag: component
+        value: input
+    - uuid: 35f99eca97064d93888a77eb43384f15
+      name: Output gain
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.2.1.0
+      key: db6400.output.gain
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::outGain.0 (Ix10).'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.1'
+      tags:
+      - tag: component
+        value: output
+    - uuid: b4863b9049504c5194e831181b2756e1
+      name: Output analog volume
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.2.2.0
+      key: db6400.output.vol.analog
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::volAna.0 (Ix10).'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.1'
+      tags:
+      - tag: component
+        value: output
+    - uuid: 4b059ebc9ff348189626a2e4720faf7c
+      name: Output headphones volume
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.2.3.0
+      key: db6400.output.vol.phones
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::volPho.0 (Ix10).'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.1'
+      tags:
+      - tag: component
+        value: output
+    - uuid: a16682b9a3be4a0b838ac45b78a4b2f3
+      name: Output MPX1 volume
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.2.4.0
+      key: db6400.output.vol.mpx1
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::volMpx1.0 (Ix10).'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.1'
+      tags:
+      - tag: component
+        value: output
+    - uuid: 0e51aead1d114d468b7d8da83c1412c8
+      name: Output MPX2 volume
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.2.5.0
+      key: db6400.output.vol.mpx2
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: FLOAT
+      units: dB
+      description: 'MIB: DB6400-MIB::volMpx2.0 (Ix10).'
+      preprocessing:
+      - type: MULTIPLIER
+        parameters:
+        - '0.1'
+      tags:
+      - tag: component
+        value: output
+    - uuid: 12e4b06e17224bbbaf0b1768a9586517
+      name: Analog output de-emphasis
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.2.6.0
+      key: db6400.output.analog.deemphasis
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      valuemap:
+        name: DB6400 de-emphasis
+      description: 'MIB: DB6400-MIB::anaDeemph.0.'
+      tags:
+      - tag: component
+        value: output
+    - uuid: 11ded25484134729b11755080dc937de
+      name: Digital output de-emphasis
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.2.7.0
+      key: db6400.output.digital.deemphasis
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      valuemap:
+        name: DB6400 de-emphasis
+      description: 'MIB: DB6400-MIB::digiDeemph.0.'
+      tags:
+      - tag: component
+        value: output
+    - uuid: 685ecf58d2c448e9976fcfc11d7692b7
+      name: Digital output enable
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.2.8.0
+      key: db6400.output.digital.enable
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      valuemap:
+        name: DB6400 enabled/disabled
+      description: 'MIB: DB6400-MIB::digoutEnable.0.'
+      tags:
+      - tag: component
+        value: output
+    - uuid: efbc751844024988be377c059db44413
+      name: Output sample rate
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.2.9.0
+      key: db6400.output.sample_rate
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      valuemap:
+        name: DB6400 output sample rate
+      description: 'MIB: DB6400-MIB::outSrateSel.0.'
+      tags:
+      - tag: component
+        value: output
+    - uuid: 9d59f6f9b1f840e6879ee50a051d9b0f
+      name: Output delay
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.2.10.0
+      key: db6400.output.delay
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      units: ms
+      description: 'MIB: DB6400-MIB::outDelay.0 (ms).'
+      tags:
+      - tag: component
+        value: output
+    - uuid: 01a2846c0cc64f9aa8109e215f44ccfd
+      name: Sync loss output sample rate
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.2.11.0
+      key: db6400.output.sync_loss.sample_rate
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      valuemap:
+        name: DB6400 sample rate
+      description: 'MIB: DB6400-MIB::synclossSrate.0.'
+      tags:
+      - tag: component
+        value: output
+    - uuid: 0cd6b06d3d1342b89bafe9a6d9a583ea
+      name: Sync loss timeout
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.2.12.0
+      key: db6400.output.sync_loss.timeout
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      units: s
+      description: 'MIB: DB6400-MIB::synclossTout.0 (seconds).'
+      tags:
+      - tag: component
+        value: output
+    - uuid: 50cf2e889f444626a5ec744bd38d13dd
+      name: Ethernet DHCP client enable
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.3.1.1.0
+      key: db6400.net.ethernet.enable
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      valuemap:
+        name: DB6400 enabled/disabled
+      description: 'MIB: DB6400-MIB::ethen.0.'
+      tags:
+      - tag: component
+        value: network
+    - uuid: 68fb5b79a4834f00a38eae844e34b45d
+      name: DHCP client
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.3.1.2.0
+      key: db6400.net.ethernet.dhcp
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      valuemap:
+        name: DB6400 enabled/disabled
+      description: 'MIB: DB6400-MIB::dhcpen.0.'
+      tags:
+      - tag: component
+        value: network
+    - uuid: c80aa08d82ad4261aa795587d1189ff5
+      name: IP address
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.3.1.3.0
+      key: db6400.net.ethernet.ip
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: CHAR
+      description: 'MIB: DB6400-MIB::ip.0 (IpAddress).'
+      tags:
+      - tag: component
+        value: network
+    - uuid: accbe414a2e34f67a4e913c138ccf7d6
+      name: Network mask
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.3.1.4.0
+      key: db6400.net.ethernet.netmask
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: CHAR
+      description: 'MIB: DB6400-MIB::netmask.0 (IpAddress).'
+      tags:
+      - tag: component
+        value: network
+    - uuid: edb1532d3cf848a79169a57c990766de
+      name: Default gateway
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.3.1.5.0
+      key: db6400.net.ethernet.gateway
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: CHAR
+      description: 'MIB: DB6400-MIB::gwip.0 (IpAddress).'
+      tags:
+      - tag: component
+        value: network
+    - uuid: 4811c62796b64162a9e746c0afb1b349
+      name: Primary DNS
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.3.1.6.0
+      key: db6400.net.ethernet.dns1
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: CHAR
+      description: 'MIB: DB6400-MIB::dns1Ip.0 (IpAddress).'
+      tags:
+      - tag: component
+        value: network
+    - uuid: cf1551d8b6ea455cb63d73782d7a6f9b
+      name: Secondary DNS
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.3.1.7.0
+      key: db6400.net.ethernet.dns2
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: CHAR
+      description: 'MIB: DB6400-MIB::dns2Ip.0 (IpAddress).'
+      tags:
+      - tag: component
+        value: network
+    - uuid: fd6870c386664fba9f4d275cef5b2f35
+      name: WAN IP address
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.3.1.8.0
+      key: db6400.net.ethernet.wan_ip
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: CHAR
+      description: 'MIB: DB6400-MIB::wanip.0 (IpAddress, used for FTP behind NAT).'
+      tags:
+      - tag: component
+        value: network
+    - uuid: f6e872f139474238819a0402e7f9cdb5
+      name: HTTP server enable
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.3.2.1.0
+      key: db6400.net.http.enable
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      valuemap:
+        name: DB6400 enabled/disabled
+      description: 'MIB: DB6400-MIB::httpen.0.'
+      tags:
+      - tag: component
+        value: network
+    - uuid: 7a292eba4fbe4989a0337157850cafd3
+      name: HTTP server port
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.3.2.2.0
+      key: db6400.net.http.port
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      description: 'MIB: DB6400-MIB::httpport.0.'
+      tags:
+      - tag: component
+        value: network
+    - uuid: d6b6a4cad4c84cce987df589320fb68d
+      name: HTTP session timeout
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.3.2.3.0
+      key: db6400.net.http.timeout
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      units: s
+      description: 'MIB: DB6400-MIB::httptout.0 (seconds).'
+      tags:
+      - tag: component
+        value: network
+    - uuid: 42a0fb3873ac432398c22b8bd22b3644
+      name: UPnP enable
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.3.3.1.0
+      key: db6400.net.upnp.enable
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      valuemap:
+        name: DB6400 enabled/disabled
+      description: 'MIB: DB6400-MIB::upnpen.0.'
+      tags:
+      - tag: component
+        value: network
+    - uuid: 9eed8826072e4c7aa347598e0011986c
+      name: SNMP agent enable
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.3.4.1.0
+      key: db6400.net.snmp.enable
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      valuemap:
+        name: DB6400 enabled/disabled
+      description: 'MIB: DB6400-MIB::snmpen.0.'
+      tags:
+      - tag: component
+        value: network
+    - uuid: 22cfe132e82b4341923afd91aaae0571
+      name: SNMP manager IP address
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.3.4.2.0
+      key: db6400.net.snmp.manager_ip
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: CHAR
+      description: 'MIB: DB6400-MIB::snmpmip.0 (IpAddress).'
+      tags:
+      - tag: component
+        value: network
+    - uuid: 65de642eaf19495b8e79c9f6ac29a3cd
+      name: SNMP manager port
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.3.4.3.0
+      key: db6400.net.snmp.manager_port
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      description: 'MIB: DB6400-MIB::snmpmport.0.'
+      tags:
+      - tag: component
+        value: network
+    - uuid: e7b41ba980b44938b206e0aa51f91073
+      name: SNMP agent port
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.3.4.4.0
+      key: db6400.net.snmp.agent_port
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      description: 'MIB: DB6400-MIB::snmpaport.0.'
+      tags:
+      - tag: component
+        value: network
+    - uuid: 28d88a10c0764c30840b7e9be4c20b59
+      name: SNMP agent ID
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.3.4.5.0
+      key: db6400.net.snmp.agent_id
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      description: 'MIB: DB6400-MIB::snmpaid.0.'
+      tags:
+      - tag: component
+        value: network
+    - uuid: f84d86dd9521426ba35ed157d15d3db3
+      name: SNMP write inactivity timeout
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.3.4.8.0
+      key: db6400.net.snmp.write_timeout
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      units: s
+      description: 'MIB: DB6400-MIB::snmptout.0 (seconds).'
+      tags:
+      - tag: component
+        value: network
+    - uuid: 6a503803fff44e64b5b3d66b7260bffa
+      name: FTP server enable
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.3.5.1.0
+      key: db6400.net.ftp.enable
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      valuemap:
+        name: DB6400 enabled/disabled
+      description: 'MIB: DB6400-MIB::ftpen.0.'
+      tags:
+      - tag: component
+        value: network
+    - uuid: b43b9a7584e44f7d8db9bf50c11e0563
+      name: FTP data port
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.3.5.2.0
+      key: db6400.net.ftp.data_port
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      description: 'MIB: DB6400-MIB::ftpdport.0.'
+      tags:
+      - tag: component
+        value: network
+    - uuid: 866125b4cec44086925fbcc56dcfd046
+      name: FTP command port
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.3.5.3.0
+      key: db6400.net.ftp.command_port
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      description: 'MIB: DB6400-MIB::ftpcport.0.'
+      tags:
+      - tag: component
+        value: network
+    - uuid: 62dde7ab6d1c4688b924a0a553ab2601
+      name: SNTP client enable
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.3.6.1.0
+      key: db6400.net.sntp.enable
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      valuemap:
+        name: DB6400 enabled/disabled
+      description: 'MIB: DB6400-MIB::sntpen.0.'
+      tags:
+      - tag: component
+        value: network
+    - uuid: 0dc698c1e157499fbc26c5165d01655a
+      name: SNTP server
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.3.6.2.0
+      key: db6400.net.sntp.server
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: CHAR
+      description: 'MIB: DB6400-MIB::sntpsrv.0.'
+      tags:
+      - tag: component
+        value: network
+    - uuid: f1dee162a27d48688f56b3bec719a24e
+      name: SNTP server port
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.3.6.3.0
+      key: db6400.net.sntp.port
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      description: 'MIB: DB6400-MIB::sntpport.0.'
+      tags:
+      - tag: component
+        value: network
+    - uuid: 6df9c68c456246a4a63f416bc9b7f38a
+      name: SMTP client enable
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.3.7.1.0
+      key: db6400.net.email.enable
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      valuemap:
+        name: DB6400 enabled/disabled
+      description: 'MIB: DB6400-MIB::emailen.0.'
+      tags:
+      - tag: component
+        value: network
+    - uuid: a3b703abaa834414adaa85782d134877
+      name: SMTP server
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.3.7.2.0
+      key: db6400.net.email.server
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: CHAR
+      description: 'MIB: DB6400-MIB::smtpsrv.0.'
+      tags:
+      - tag: component
+        value: network
+    - uuid: 65931525ba884e2a8e93944d943e6a66
+      name: SMTP server port
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.3.7.3.0
+      key: db6400.net.email.port
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      description: 'MIB: DB6400-MIB::smtpport.0.'
+      tags:
+      - tag: component
+        value: network
+    - uuid: 5d836e730d284916aac778fe51f8076c
+      name: SMTP recipient 1
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.3.7.4.0
+      key: db6400.net.email.recipient1
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: CHAR
+      description: 'MIB: DB6400-MIB::email1.0.'
+      tags:
+      - tag: component
+        value: network
+    - uuid: 7f855372bfe24409a08c08e5995db7e6
+      name: SMTP recipient 2
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.3.7.5.0
+      key: db6400.net.email.recipient2
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: CHAR
+      description: 'MIB: DB6400-MIB::email2.0.'
+      tags:
+      - tag: component
+        value: network
+    - uuid: 3beefb909c1a418ea9999fe814cb1160
+      name: SMTP sender name
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.3.7.6.0
+      key: db6400.net.email.sender
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: CHAR
+      description: 'MIB: DB6400-MIB::smtpsender.0.'
+      tags:
+      - tag: component
+        value: network
+    - uuid: d5506959ba224e0e80aa18ae72584028
+      name: SMTP user name
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.3.7.7.0
+      key: db6400.net.email.username
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: CHAR
+      description: 'MIB: DB6400-MIB::smtpuname.0.'
+      tags:
+      - tag: component
+        value: network
+    - uuid: 9e98250bcf614e61a5f6fc0ffdf7359c
+      name: SMTP client hostname
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.3.7.9.0
+      key: db6400.net.email.hostname
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: CHAR
+      description: 'MIB: DB6400-MIB::smtphostname.0.'
+      tags:
+      - tag: component
+        value: network
+    - uuid: e5bf1fa3c7f744b6bfb8ce444b3483a3
+      name: SMTP connection type
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.3.7.10.0
+      key: db6400.net.email.connection_type
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      valuemap:
+        name: DB6400 SMTP connection type
+      description: 'MIB: DB6400-MIB::smtpconntype.0.'
+      tags:
+      - tag: component
+        value: network
+    - uuid: 7b589ee1023e4e1ba6f0873502584a60
+      name: Front panel lock enable
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.4.1.1.0
+      key: db6400.security.panel.lock
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      valuemap:
+        name: DB6400 enabled/disabled
+      description: 'MIB: DB6400-MIB::locken.0.'
+      tags:
+      - tag: component
+        value: security
+    - uuid: 2541a93ed59c412b849fa004d31fac2f
+      name: Front panel access timeout
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.4.1.3.0
+      key: db6400.security.panel.timeout
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      units: s
+      description: 'MIB: DB6400-MIB::locktout.0 (seconds).'
+      tags:
+      - tag: component
+        value: security
+    - uuid: de911f93bb544c53bf13d6d40011a82d
+      name: Admin access level name
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.4.2.1.0
+      key: db6400.security.admin.name
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: CHAR
+      description: 'MIB: DB6400-MIB::accaname.0.'
+      tags:
+      - tag: component
+        value: security
+    - uuid: dbe7df2e6ae14d45831225aaa3dcfa8e
+      name: User access level name
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.4.2.3.0
+      key: db6400.security.user.name
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: CHAR
+      description: 'MIB: DB6400-MIB::accuname.0.'
+      tags:
+      - tag: component
+        value: security
+    - uuid: cb75ec1e9c684871b8088e66b26926e3
+      name: Manual date
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.5.2.1.0
+      key: db6400.device.date
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      description: 'MIB: DB6400-MIB::date.0.'
+      tags:
+      - tag: component
+        value: device
+    - uuid: 34c53dd72cab4b2b9cd2bd0633793ec7
+      name: Manual time
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.5.2.2.0
+      key: db6400.device.time
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      units: s
+      description: 'MIB: DB6400-MIB::time.0 (seconds since midnight).'
+      tags:
+      - tag: component
+        value: device
+    - uuid: f4c662ff83af45bbaf0424d70ca84241
+      name: Time zone
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.5.2.3.0
+      key: db6400.device.timezone
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: FLOAT
+      units: h
+      description: 'MIB: DB6400-MIB::tzone.0 (hours, -24..24).'
+      tags:
+      - tag: component
+        value: device
+    - uuid: 3c8b622b67d147ec9d2821ba32bf07ca
+      name: Front panel display contrast
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.5.3.1.0
+      key: db6400.device.display.contrast
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      description: 'MIB: DB6400-MIB::dispcontr.0.'
+      tags:
+      - tag: component
+        value: device
+    - uuid: f88614decc7c492fabab2d559e87d620
+      name: Front panel screen saver
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.5.3.2.0
+      key: db6400.device.screen_saver
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      valuemap:
+        name: DB6400 screen saver
+      description: 'MIB: DB6400-MIB::scrsaver.0.'
+      tags:
+      - tag: component
+        value: device
+    - uuid: 3b5a825671074402af268c503ada8788
+      name: Front panel inactivity timeout
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.5.3.3.0
+      key: db6400.device.panel_timeout
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      units: s
+      description: 'MIB: DB6400-MIB::paneltout.0 (seconds).'
+      tags:
+      - tag: component
+        value: device
+    - uuid: b10e3c629a604c429d51f300e0a2dbe3
+      name: Front panel home screen
+      type: SNMP_AGENT
+      snmp_oid: 1.3.6.1.4.1.35833.19.2.5.4.0
+      key: db6400.device.home_screen
+      delay: 1h
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      valuemap:
+        name: DB6400 home screen
+      description: 'MIB: DB6400-MIB::homescreen.0.'
+      tags:
+      - tag: component
+        value: device
+    - uuid: d6964722c8e74a5fb5c13df2c89ee518
+      name: SNMP agent availability
+      type: INTERNAL
+      key: zabbix[host,snmp,available]
+      delay: 5m
+      history: 7d
+      trends: '0'
+      value_type: UNSIGNED
+      description: 'Internal item: 1 = SNMP interface is available, 0 = unavailable.'
+      tags:
+      - tag: component
+        value: availability
+      triggers:
+      - uuid: 4d6c3eabd74246ebb438f4ee5092b352
+        expression: max(/DB6400 by DEVA Broadcast/zabbix[host,snmp,available],5m)=0
+        name: 'DB6400: SNMP agent is not available'
+        priority: HIGH
+        description: The SNMP interface of the DB6400 has been unavailable for at least 5 minutes.
+        tags:
+        - tag: scope
+          value: availability
+    - uuid: e607e51f739a472b87e2d162a56d77f4
+      name: SNMP trap (unmatched)
+      type: SNMP_TRAP
+      key: snmptrap.fallback
+      delay: '0'
+      history: 7d
+      trends: '0'
+      value_type: LOG
+      description: Fallback item that captures SNMP traps not matched by another SNMP trap item.
+      tags:
+      - tag: component
+        value: traps
